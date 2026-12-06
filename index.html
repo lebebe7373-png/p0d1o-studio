@@ -823,8 +823,18 @@
       } catch { return []; }
     }
 
-    function getPin() {
-      return localStorage.getItem('p0d1o_pin_v1') || '1234';
+    const DEFAULT_PIN_HASH = 'd88eb222ae66ad063091e0c4e451ee60213e40345e982e9fc035777c66530be4';
+
+    async function hashPin(pin) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('p0d1o:' + pin));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function verifyPin(input) {
+      const legacy = localStorage.getItem('p0d1o_pin_v1');
+      if (legacy) return input === legacy;
+      const savedHash = localStorage.getItem('p0d1o_pin_hash_v1') || DEFAULT_PIN_HASH;
+      return (await hashPin(input)) === savedHash;
     }
 
     let cfg = loadCfg();
@@ -1072,8 +1082,8 @@
       });
     }
 
-    document.getElementById('unlockBtn').addEventListener('click', () => {
-      if (pinInput.value === getPin()) {
+    document.getElementById('unlockBtn').addEventListener('click', async () => {
+      if (await verifyPin(pinInput.value)) {
         pinView.style.display = 'none';
         editView.style.display = 'block';
         fillAdminForm();
@@ -1114,14 +1124,15 @@
       setTimeout(() => { msg.textContent = ''; }, 2000);
     });
 
-    document.getElementById('savePinBtn').addEventListener('click', () => {
+    document.getElementById('savePinBtn').addEventListener('click', async () => {
       const next = document.getElementById('newPinInput').value.trim();
       const msg = document.getElementById('pinSaveMsg');
       if (next.length < 4) {
         msg.textContent = '4자리 이상 입력해 주세요.';
         return;
       }
-      localStorage.setItem('p0d1o_pin_v1', next);
+      localStorage.setItem('p0d1o_pin_hash_v1', await hashPin(next));
+      localStorage.removeItem('p0d1o_pin_v1');
       document.getElementById('newPinInput').value = '';
       msg.textContent = '비밀번호를 바꿨어요!';
       setTimeout(() => { msg.textContent = ''; }, 2000);
