@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>P0D1O | 포스터 디자인 스튜디오</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE4;
+      --ink: #1C1917;
+      --ink-muted: #6B6560;
+      --line: #E6DFD5;
+      --accent: #EA580C;
+      --accent-soft: #FFF1E8;
+      --accent-ink: #FFFFFF;
+      --danger: #DC2626;
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --surface: #1F1C19;
+        --surface-soft: #292521;
+        --ink: #F5F2ED;
+        --ink-muted: #A8A29E;
+        --line: #332E2A;
+        --accent: #F97316;
+        --accent-soft: #2E1D14;
+        --accent-ink: #FFFFFF;
+        --danger: #EF4444;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 13px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      place-items: center;
+    }
+    .bell-badge.show { display: grid; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 5.5vw, 38px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      white-space: pre-line;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      flex: 1 1 200px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--line);
+      flex: 1 1 160px;
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--line);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .section { margin-bottom: 28px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub { font-size: 13px; color: var(--ink-muted); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 700px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+
+    .poster-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease;
+    }
+    .poster-card:active { transform: scale(0.985); }
+
+    .poster-thumb {
+      aspect-ratio: 3 / 4;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .poster-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .poster-meta { padding: 11px 12px 13px; }
+    .poster-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .poster-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr 1.25fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .price-big {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 4px 0 8px;
+    }
+    .price-big span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .check-list li { display: flex; align-items: center; gap: 8px; }
+
+    .steps { display: grid; gap: 12px; }
+    .step { display: flex; gap: 12px; align-items: flex-start; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-title { font-weight: 700; font-size: 14px; }
+    .step-desc { font-size: 13px; color: var(--ink-muted); }
+
+    .brief-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .field, .input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .field { resize: vertical; min-height: 76px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 11, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+    }
+
+    .modal-img {
+      max-height: 60vh;
+      width: 100%;
+      object-fit: contain;
+      background: var(--surface-soft);
+      display: block;
+    }
+
+    .modal-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .close-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .admin-panel { padding: 20px; }
+
+    .admin-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 10px 0 4px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .admin-poster-row, .lead-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--bg);
+    }
+    .lead-row { flex-direction: column; align-items: stretch; }
+
+    .admin-poster-row img {
+      width: 38px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 12px;
+      padding: 18px 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-trigger {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-family: inherit;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark">P0</div>
+        <div>
+          <div class="brand-name" id="brandName">P0D1O</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="brand-tag" id="brandTag">포스터 디자인 스튜디오</div>
+        <button class="bell-btn" id="openBellBtn" type="button" aria-label="문의 알림">
+          🔔
+          <span class="bell-badge" id="bellBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-eyebrow" id="heroEyebrow">동네 가게부터 동아리 모집까지</div>
+      <h1 id="heroTitle">눈길 가는 포스터 한 장,
+부담 없이 맡겨 보세요</h1>
+      <p id="heroDesc">
+        직접 만들자니 막막하고 업체에 맡기자니 비싸서 망설이셨다면,
+        가게와 모임 분위기에 딱 맞춘 깔끔한 포스터를 빠르게 만들어 드립니다.
+      </p>
+      <div class="pill-row">
+        <span class="pill" id="pillPrice">💸 1장 5,000원</span>
+        <span class="pill" id="pillTurnaround">⚡ 이틀 내 시안 전달</span>
+        <span class="pill">✏️ 수정 2회 포함</span>
+        <span class="pill">✌️ 시안 보고 후입금</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="kakaoLink" href="https://open.kakao.com/o/sm3365Zi" target="_blank" rel="noopener">
+          💬 오픈채팅 바로 문의하기
+        </a>
+        <a class="btn btn-secondary" id="threadsLink" href="https://www.threads.com/@p0d1o_" target="_blank" rel="noopener">
+          🧵 스레드 구경하기
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">포트폴리오 샘플</h2>
+        <span class="section-sub">눌러서 크게 볼 수 있어요</span>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all">전체</button>
+        <button class="filter-btn" data-cat="cafe">카페·베이커리</button>
+        <button class="filter-btn" data-cat="sport">스포츠·헬스</button>
+        <button class="filter-btn" data-cat="beauty">뷰티·학원</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="card">
+        <div class="poster-cat">TRANSPARENT PRICE</div>
+        <div class="price-big" id="priceBig">5,000원 <span>/ 1장</span></div>
+        <p style="margin:0; font-size:14px; color:var(--ink-muted);" id="priceNote">
+          시안 먼저 확인하시고 마음에 들 때만 입금해 주세요.
+        </p>
+        <ul class="check-list">
+          <li>✅ 이틀 안에 첫 시안 전달</li>
+          <li>✅ 문구·배치 수정 2회 무료</li>
+          <li>✅ 인스타·스레드·출력용 고화질 전달</li>
+          <li>✅ 참고 사진만 보내주셔도 제작 가능</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="poster-cat" style="margin-bottom:10px;">HOW IT WORKS</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">오픈채팅으로 내용 보내기</div>
+              <div class="step-desc">들어갈 문구랑 원하는 분위기(참고 사진 있으면 함께!)만 알려주세요.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">이틀 내 시안 받아보기</div>
+              <div class="step-desc">가게·모임에 어울리는 톤으로 깔끔하게 시안을 보내드려요.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">수정 후 마음에 들면 입금</div>
+              <div class="step-desc">수정 2회까지 반영하고 확정되면 입금 후 원본 이미지를 드립니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">포스터 제작 문의하기</h2>
+        <span class="section-sub">빠른 답변은 오픈채팅이 가장 빠릅니다</span>
+      </div>
+      <div class="brief-box">
+        <div style="font-size:13px; font-weight:700;">1. 어떤 포스터인가요?</div>
+        <div class="chip-group" id="typeChips">
+          <button class="chip selected" data-val="카페/베이커리">카페·베이커리</button>
+          <button class="chip" data-val="가게 오픈/할인">가게 오픈·할인</button>
+          <button class="chip" data-val="동아리/모임 모집">동아리·모임</button>
+          <button class="chip" data-val="헬스/학원/뷰티">헬스·학원·뷰티</button>
+        </div>
+        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">2. 연락처 또는 닉네임 (선택)</div>
+        <input class="input" id="leadContact" type="text" placeholder="예: 카톡 닉네임 / 인스타 @아이디 / 전화번호" />
+        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">3. 꼭 들어갈 내용이나 원하는 느낌</div>
+        <textarea class="field" id="briefNote" placeholder="예: 겨울 신메뉴 딸기라떼 포스터, 따뜻하고 깔끔한 크림톤 느낌으로 부탁드려요!"></textarea>
+        <div style="font-size:12px; color:var(--ink-muted); margin-bottom:6px;">오픈채팅용 복사 문구 (길게 눌러 복사)</div>
+        <div id="briefPreview" style="user-select:text; -webkit-user-select:text; background:var(--surface-soft); border:1px solid var(--line); border-radius:12px; padding:12px 13px; font-size:13px; white-space:pre-line; margin-bottom:12px;"></div>
+        <div class="cta-row">
+          <button class="btn btn-secondary" id="submitLeadBtn" type="button" style="flex:1 1 160px;">📩 문의 남기기</button>
+          <a class="btn btn-primary" id="kakaoLink2" href="https://open.kakao.com/o/sm3365Zi" target="_blank" rel="noopener" style="flex:1 1 180px;">💬 오픈채팅 바로 열기</a>
+        </div>
+        <div class="status-msg" id="leadSubmitMsg"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span id="footerText">P0D1O Poster Studio · @p0d1o_</span>
+      <button class="admin-trigger" id="openAdminBtn" type="button">🔒 관리자 수정</button>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card">
+      <img class="modal-img" id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <div>
+          <div class="poster-cat" id="modalCat"></div>
+          <div class="poster-name" id="modalTitle"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a class="btn btn-primary" id="modalKakao" href="https://open.kakao.com/o/sm3365Zi" target="_blank" rel="noopener" style="padding:8px 13px; font-size:13px;">문의하기</a>
+          <button class="close-btn" id="closeModal" type="button">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN & Edit Modal -->
+  <div class="modal" id="adminModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="admin-panel" id="pinView">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:17px;">🔒 관리자 잠금 해제</strong>
+          <button class="close-btn" id="closePinBtn" type="button">닫기</button>
+        </div>
+        <p style="font-size:13px; color:var(--ink-muted); margin:0 0 12px;">비밀번호를 입력하면 알림창과 수정 화면을 열 수 있어요.</p>
+        <input class="input" id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="비밀번호 입력" />
+        <div class="status-msg" id="pinErr"></div>
+        <button class="btn btn-primary" id="unlockBtn" type="button" style="width:100%; margin-top:6px;">열기</button>
+      </div>
+
+      <div class="admin-panel" id="editView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <strong style="font-size:17px;">✏️ P0D1O 관리자</strong>
+          <button class="close-btn" id="closeEditBtn" type="button">닫기 (잠금)</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="filter-btn active" id="tabLeadsBtn" type="button">🔔 알림창</button>
+          <button class="filter-btn" id="tabTextBtn" type="button">문구·가격</button>
+          <button class="filter-btn" id="tabPostersBtn" type="button">포스터 관리</button>
+        </div>
+
+        <div id="tabLeads">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700;">접수된 문의 내역</span>
+            <button class="close-btn" id="markReadBtn" type="button" style="font-size:12px; padding:5px 10px;">모두 읽음</button>
+          </div>
+          <div id="leadsList"></div>
+        </div>
+
+        <div id="tabText" style="display:none;">
+          <label class="admin-label">스튜디오 이름</label>
+          <input class="input" id="edBrandName" type="text" />
+          <label class="admin-label">상단 태그</label>
+          <input class="input" id="edBrandTag" type="text" />
+          <label class="admin-label">작은 제목</label>
+          <input class="input" id="edEyebrow" type="text" />
+          <label class="admin-label">메인 제목</label>
+          <textarea class="field" id="edHeroTitle" style="min-height:60px;"></textarea>
+          <label class="admin-label">소개 설명</label>
+          <textarea class="field" id="edHeroDesc" style="min-height:68px;"></textarea>
+          <label class="admin-label">가격 (예: 5,000원)</label>
+          <input class="input" id="edPrice" type="text" />
+          <label class="admin-label">작업 기간 문구</label>
+          <input class="input" id="edTurnaround" type="text" />
+          <label class="admin-label">오픈채팅 링크</label>
+          <input class="input" id="edKakao" type="url" />
+          <label class="admin-label">스레드 링크</label>
+          <input class="input" id="edThreads" type="url" />
+          <button class="btn btn-primary" id="saveTextBtn" type="button" style="width:100%; margin-top:6px;">저장하기</button>
+          <div class="status-msg" id="textSaveMsg"></div>
+
+          <details style="margin-top:16px; border-top:1px solid var(--line); padding-top:12px;">
+            <summary style="font-size:13px; font-weight:700; cursor:pointer; color:var(--ink-muted);">비밀번호 변경</summary>
+            <label class="admin-label">새 비밀번호 (4자리 이상)</label>
+            <input class="input" id="newPinInput" type="password" inputmode="numeric" maxlength="12" placeholder="새 비밀번호" />
+            <button class="btn btn-secondary" id="savePinBtn" type="button" style="width:100%;">비밀번호 바꾸기</button>
+            <div class="status-msg" id="pinSaveMsg"></div>
+          </details>
+        </div>
+
+        <div id="tabPosters" style="display:none;">
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">새 포스터 추가</div>
+          <label class="admin-label">카테고리</label>
+          <select class="input" id="newPosterCat">
+            <option value="cafe">카페·베이커리</option>
+            <option value="sport">스포츠·헬스</option>
+            <option value="beauty">뷰티·학원</option>
+          </select>
+          <label class="admin-label">포스터 제목</label>
+          <input class="input" id="newPosterTitle" type="text" placeholder="예: 겨울 딸기라떼 신메뉴 포스터" />
+          <label class="admin-label">이미지 선택</label>
+          <input class="input" id="newPosterFile" type="file" accept="image/*" />
+          <button class="btn btn-primary" id="addPosterBtn" type="button" style="width:100%; margin-bottom:14px;">포스터 추가하기</button>
+          <div class="status-msg" id="posterSaveMsg"></div>
+
+          <div style="font-size:13px; font-weight:700; margin:12px 0 8px;">등록된 포스터</div>
+          <div id="adminPosterList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CFG = {
+      brandName: 'P0D1O',
+      brandTag: '포스터 디자인 스튜디오',
+      heroEyebrow: '동네 가게부터 동아리 모집까지',
+      heroTitle: '눈길 가는 포스터 한 장,\n부담 없이 맡겨 보세요',
+      heroDesc: '직접 만들자니 막막하고 업체에 맡기자니 비싸서 망설이셨다면, 가게와 모임 분위기에 딱 맞춘 깔끔한 포스터를 빠르게 만들어 드립니다.',
+      price: '5,000원',
+      turnaround: '이틀 내 시안 전달',
+      kakaoUrl: 'https://open.kakao.com/o/sm3365Zi',
+      threadsUrl: 'https://www.threads.com/@p0d1o_'
+    };
+
+    const DEFAULT_POSTERS = [
+      { id: 'cafe', cat: 'cafe', catLabel: '카페 · 신메뉴', title: '플랫화이트 카페 시즌 포스터', src: 'posters/cafe.png' },
+      { id: 'bread', cat: 'cafe', catLabel: '베이커리 · 메뉴', title: '모닝브레드 메뉴 포스터', src: 'posters/bread.png' },
+      { id: 'soccer', cat: 'sport', catLabel: '스포츠 · 크루', title: '주말 축구 크루 모집 포스터', src: 'posters/soccer.png' },
+      { id: 'gym', cat: 'sport', catLabel: '헬스 · PT', title: '1:1 PT 회원 모집 포스터', src: 'posters/gym.png' },
+      { id: 'nail', cat: 'beauty', catLabel: '뷰티 · 네일', title: '네일샵 이달의 아트 포스터', src: 'posters/nail.png' },
+      { id: 'academy', cat: 'beauty', catLabel: '학원 · 특강', title: '겨울방학 특강 안내 포스터', src: 'posters/academy.png' }
+    ];
+
+    const CAT_LABELS = { cafe: '카페·베이커리', sport: '스포츠·헬스', beauty: '뷰티·학원' };
+
+    function loadCfg() {
+      try {
+        const raw = localStorage.getItem('p0d1o_cfg_v1');
+        return raw ? { ...DEFAULT_CFG, ...JSON.parse(raw) } : { ...DEFAULT_CFG };
+      } catch { return { ...DEFAULT_CFG }; }
+    }
+
+    function loadPosters() {
+      try {
+        const raw = localStorage.getItem('p0d1o_posters_v1');
+        return raw ? JSON.parse(raw) : [...DEFAULT_POSTERS];
+      } catch { return [...DEFAULT_POSTERS]; }
+    }
+
+    function loadLeads() {
+      try {
+        const raw = localStorage.getItem('p0d1o_leads_v1');
+        return raw ? JSON.parse(raw) : [];
+      } catch { return []; }
+    }
+
+    function getPin() {
+      return localStorage.getItem('p0d1o_pin_v1') || '1234';
+    }
+
+    let cfg = loadCfg();
+    let posters = loadPosters();
+    let leads = loadLeads();
+    let currentFilter = 'all';
+    let targetAdminTab = 'leads';
+
+    function updateBellBadge() {
+      const unread = leads.filter(l => !l.read).length;
+      const badge = document.getElementById('bellBadge');
+      badge.textContent = unread > 99 ? '99+' : String(unread);
+      badge.classList.toggle('show', unread > 0);
+    }
+
+    function applyCfg() {
+      document.getElementById('brandName').textContent = cfg.brandName;
+      document.getElementById('brandMark').textContent = (cfg.brandName || 'P0').slice(0, 2).toUpperCase();
+      document.getElementById('brandTag').textContent = cfg.brandTag;
+      document.getElementById('heroEyebrow').textContent = cfg.heroEyebrow;
+      document.getElementById('heroTitle').textContent = cfg.heroTitle;
+      document.getElementById('heroDesc').textContent = cfg.heroDesc;
+      document.getElementById('pillPrice').textContent = `💸 1장 ${cfg.price}`;
+      document.getElementById('pillTurnaround').textContent = `⚡ ${cfg.turnaround}`;
+      document.getElementById('priceBig').innerHTML = `${cfg.price} <span>/ 1장</span>`;
+      document.getElementById('kakaoLink').href = cfg.kakaoUrl;
+      document.getElementById('kakaoLink2').href = cfg.kakaoUrl;
+      document.getElementById('modalKakao').href = cfg.kakaoUrl;
+      document.getElementById('threadsLink').href = cfg.threadsUrl;
+      document.getElementById('footerText').textContent = `${cfg.brandName} Poster Studio · @p0d1o_`;
+    }
+
+    const galleryEl = document.getElementById('gallery');
+    const filtersEl = document.getElementById('filters');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCat = document.getElementById('modalCat');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function renderGallery() {
+      const list = currentFilter === 'all' ? posters : posters.filter(p => p.cat === currentFilter);
+      galleryEl.innerHTML = '';
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'poster-card';
+        card.innerHTML = `
+          <div class="poster-thumb"><img src="${item.src}" alt="${item.title}" loading="lazy" /></div>
+          <div class="poster-meta">
+            <div class="poster-cat">${item.catLabel || CAT_LABELS[item.cat] || ''}</div>
+            <div class="poster-name">${item.title}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          modalImg.src = item.src;
+          modalImg.alt = item.title;
+          modalCat.textContent = item.catLabel || CAT_LABELS[item.cat] || '';
+          modalTitle.textContent = item.title;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+        galleryEl.appendChild(card);
+      });
+    }
+
+    filtersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.cat;
+      renderGallery();
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    const typeChips = document.getElementById('typeChips');
+    const leadContact = document.getElementById('leadContact');
+    const briefNote = document.getElementById('briefNote');
+    const briefPreview = document.getElementById('briefPreview');
+    let selectedType = '카페/베이커리';
+
+    function updateBriefPreview() {
+      const noteText = briefNote.value.trim() || '(내용은 채팅으로 말씀드릴게요!)';
+      briefPreview.textContent = `안녕하세요! ${cfg.brandName} 포스터 제작 문의드립니다.\n• 종류: ${selectedType}\n• 내용/느낌: ${noteText}`;
+    }
+
+    typeChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      typeChips.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedType = chip.dataset.val;
+      updateBriefPreview();
+    });
+
+    const savedDraft = sessionStorage.getItem('p0d1o_brief_draft');
+    if (savedDraft) briefNote.value = savedDraft;
+    briefNote.addEventListener('input', () => {
+      sessionStorage.setItem('p0d1o_brief_draft', briefNote.value);
+      updateBriefPreview();
+    });
+
+    document.getElementById('submitLeadBtn').addEventListener('click', () => {
+      const note = briefNote.value.trim();
+      const contact = leadContact.value.trim();
+      const msg = document.getElementById('leadSubmitMsg');
+      if (!note) {
+        msg.textContent = '원하는 내용을 간단히 적어 주세요!';
+        return;
+      }
+      leads.unshift({
+        id: Date.now(),
+        type: selectedType,
+        contact: contact || '미입력',
+        note,
+        time: new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        read: false
+      });
+      localStorage.setItem('p0d1o_leads_v1', JSON.stringify(leads));
+      updateBellBadge();
+      leadContact.value = '';
+      briefNote.value = '';
+      sessionStorage.removeItem('p0d1o_brief_draft');
+      updateBriefPreview();
+      msg.textContent = '문의가 접수되었어요! 빠른 답변은 오픈채팅으로도 편하게 톡 주세요.';
+      setTimeout(() => { msg.textContent = ''; }, 3500);
+    });
+
+    const adminModal = document.getElementById('adminModal');
+    const pinView = document.getElementById('pinView');
+    const editView = document.getElementById('editView');
+    const pinInput = document.getElementById('pinInput');
+    const pinErr = document.getElementById('pinErr');
+
+    function closeAdmin() {
+      adminModal.classList.remove('open');
+      adminModal.setAttribute('aria-hidden', 'true');
+      pinView.style.display = 'block';
+      editView.style.display = 'none';
+      pinInput.value = '';
+      pinErr.textContent = '';
+    }
+
+    function openPinPrompt(tabName) {
+      targetAdminTab = tabName;
+      pinView.style.display = 'block';
+      editView.style.display = 'none';
+      pinInput.value = '';
+      pinErr.textContent = '';
+      adminModal.classList.add('open');
+      adminModal.setAttribute('aria-hidden', 'false');
+    }
+
+    document.getElementById('openBellBtn').addEventListener('click', () => openPinPrompt('leads'));
+    document.getElementById('openAdminBtn').addEventListener('click', () => openPinPrompt('text'));
+    document.getElementById('closePinBtn').addEventListener('click', closeAdmin);
+    document.getElementById('closeEditBtn').addEventListener('click', closeAdmin);
+
+    function switchAdminTab(tab) {
+      document.getElementById('tabLeadsBtn').classList.toggle('active', tab === 'leads');
+      document.getElementById('tabTextBtn').classList.toggle('active', tab === 'text');
+      document.getElementById('tabPostersBtn').classList.toggle('active', tab === 'posters');
+      document.getElementById('tabLeads').style.display = tab === 'leads' ? 'block' : 'none';
+      document.getElementById('tabText').style.display = tab === 'text' ? 'block' : 'none';
+      document.getElementById('tabPosters').style.display = tab === 'posters' ? 'block' : 'none';
+    }
+
+    function renderLeads() {
+      const listEl = document.getElementById('leadsList');
+      listEl.innerHTML = '';
+      if (!leads.length) {
+        listEl.innerHTML = '<div style="font-size:13px; color:var(--ink-muted); padding:16px 0; text-align:center;">아직 접수된 문의가 없어요.</div>';
+        return;
+      }
+      leads.forEach((l, idx) => {
+        const row = document.createElement('div');
+        row.className = 'lead-row';
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:12px; font-weight:700; color:var(--accent);">${l.read ? '' : '🔴 NEW · '}${l.type}</span>
+            <span style="font-size:11px; color:var(--ink-muted);">${l.time}</span>
+          </div>
+          <div style="font-size:13px; font-weight:700;">연락처: ${l.contact}</div>
+          <div style="font-size:13px; color:var(--ink-muted); white-space:pre-line;">${l.note}</div>
+          <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+            <button class="btn btn-danger" type="button">삭제</button>
+          </div>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          leads.splice(idx, 1);
+          localStorage.setItem('p0d1o_leads_v1', JSON.stringify(leads));
+          updateBellBadge();
+          renderLeads();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    function fillAdminForm() {
+      document.getElementById('edBrandName').value = cfg.brandName;
+      document.getElementById('edBrandTag').value = cfg.brandTag;
+      document.getElementById('edEyebrow').value = cfg.heroEyebrow;
+      document.getElementById('edHeroTitle').value = cfg.heroTitle;
+      document.getElementById('edHeroDesc').value = cfg.heroDesc;
+      document.getElementById('edPrice').value = cfg.price;
+      document.getElementById('edTurnaround').value = cfg.turnaround;
+      document.getElementById('edKakao').value = cfg.kakaoUrl;
+      document.getElementById('edThreads').value = cfg.threadsUrl;
+      renderAdminPosters();
+      renderLeads();
+    }
+
+    function renderAdminPosters() {
+      const listEl = document.getElementById('adminPosterList');
+      listEl.innerHTML = '';
+      posters.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'admin-poster-row';
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <img src="${p.src}" alt="" />
+            <div style="min-width:0;">
+              <div style="font-size:12px; color:var(--accent); font-weight:700;">${p.catLabel || CAT_LABELS[p.cat] || ''}</div>
+              <div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title}</div>
+            </div>
+          </div>
+          <button class="btn btn-danger" type="button">삭제</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          posters.splice(idx, 1);
+          localStorage.setItem('p0d1o_posters_v1', JSON.stringify(posters));
+          renderGallery();
+          renderAdminPosters();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      if (pinInput.value === getPin()) {
+        pinView.style.display = 'none';
+        editView.style.display = 'block';
+        fillAdminForm();
+        switchAdminTab(targetAdminTab);
+      } else {
+        pinErr.textContent = '비밀번호가 맞지 않아요.';
+      }
+    });
+
+    document.getElementById('tabLeadsBtn').addEventListener('click', () => switchAdminTab('leads'));
+    document.getElementById('tabTextBtn').addEventListener('click', () => switchAdminTab('text'));
+    document.getElementById('tabPostersBtn').addEventListener('click', () => switchAdminTab('posters'));
+
+    document.getElementById('markReadBtn').addEventListener('click', () => {
+      leads = leads.map(l => ({ ...l, read: true }));
+      localStorage.setItem('p0d1o_leads_v1', JSON.stringify(leads));
+      updateBellBadge();
+      renderLeads();
+    });
+
+    document.getElementById('saveTextBtn').addEventListener('click', () => {
+      cfg = {
+        brandName: document.getElementById('edBrandName').value.trim() || DEFAULT_CFG.brandName,
+        brandTag: document.getElementById('edBrandTag').value.trim() || DEFAULT_CFG.brandTag,
+        heroEyebrow: document.getElementById('edEyebrow').value.trim() || DEFAULT_CFG.heroEyebrow,
+        heroTitle: document.getElementById('edHeroTitle').value.trim() || DEFAULT_CFG.heroTitle,
+        heroDesc: document.getElementById('edHeroDesc').value.trim() || DEFAULT_CFG.heroDesc,
+        price: document.getElementById('edPrice').value.trim() || DEFAULT_CFG.price,
+        turnaround: document.getElementById('edTurnaround').value.trim() || DEFAULT_CFG.turnaround,
+        kakaoUrl: document.getElementById('edKakao').value.trim() || DEFAULT_CFG.kakaoUrl,
+        threadsUrl: document.getElementById('edThreads').value.trim() || DEFAULT_CFG.threadsUrl
+      };
+      localStorage.setItem('p0d1o_cfg_v1', JSON.stringify(cfg));
+      applyCfg();
+      updateBriefPreview();
+      const msg = document.getElementById('textSaveMsg');
+      msg.textContent = '저장되었어요!';
+      setTimeout(() => { msg.textContent = ''; }, 2000);
+    });
+
+    document.getElementById('savePinBtn').addEventListener('click', () => {
+      const next = document.getElementById('newPinInput').value.trim();
+      const msg = document.getElementById('pinSaveMsg');
+      if (next.length < 4) {
+        msg.textContent = '4자리 이상 입력해 주세요.';
+        return;
+      }
+      localStorage.setItem('p0d1o_pin_v1', next);
+      document.getElementById('newPinInput').value = '';
+      msg.textContent = '비밀번호를 바꿨어요!';
+      setTimeout(() => { msg.textContent = ''; }, 2000);
+    });
+
+    function resizeImageFile(file, maxW = 900) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('addPosterBtn').addEventListener('click', async () => {
+      const cat = document.getElementById('newPosterCat').value;
+      const title = document.getElementById('newPosterTitle').value.trim();
+      const fileInput = document.getElementById('newPosterFile');
+      const msg = document.getElementById('posterSaveMsg');
+      if (!title || !fileInput.files.length) {
+        msg.textContent = '제목과 이미지를 모두 선택해 주세요.';
+        return;
+      }
+      try {
+        const dataUrl = await resizeImageFile(fileInput.files[0]);
+        posters.unshift({
+          id: 'custom_' + Date.now(),
+          cat,
+          catLabel: CAT_LABELS[cat] || cat,
+          title,
+          src: dataUrl
+        });
+        localStorage.setItem('p0d1o_posters_v1', JSON.stringify(posters));
+        document.getElementById('newPosterTitle').value = '';
+        fileInput.value = '';
+        renderGallery();
+        renderAdminPosters();
+        msg.textContent = '새 포스터를 추가했어요!';
+        setTimeout(() => { msg.textContent = ''; }, 2000);
+      } catch {
+        msg.textContent = '이미지 처리에 실패했어요.';
+      }
+    });
+
+    applyCfg();
+    renderGallery();
+    updateBriefPreview();
+    updateBellBadge();
+  </script>
+</body>
+</html>
